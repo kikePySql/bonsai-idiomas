@@ -1,4 +1,4 @@
-# Pasaporte · Idiomas (nombre provisional)
+# Pasaporte · Idiomas
 
 App web para aprender idiomas desde cero, un rato cada día. Se instala en el celular y funciona sin internet.
 Cada idioma es un país con su propio paisaje. Por ahora trae la primera misión de inglés; coreano y japonés vienen en camino.
