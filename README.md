@@ -1,7 +1,7 @@
 # Pasaporte · Idiomas
 
 App web para aprender idiomas desde cero, un rato cada día. Se instala en el celular y funciona sin internet.
-Cada idioma es un país con su propio paisaje. Por ahora trae la primera misión de inglés; coreano y japonés vienen en camino.
+Cada idioma es un país con su propio paisaje. Por ahora trae las tres primeras misiones de inglés; coreano y japonés vienen en camino.
 
 El avance se guarda solo en el navegador de cada persona. El botón de hablar usa el reconocimiento de voz del navegador.
 

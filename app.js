@@ -134,7 +134,8 @@
     if (ingles) CONTR.forEach(([a, b]) => { r = r.replace(a, b); });
     return /^(ja|zh)/i.test(VOZ.lang) ? r.replace(/\s/g, '') : r.replace(/\s+/g, ' ').trim();
   };
-  const aceptada = (escrito, it) => [it.t].concat(it.alt || []).some(x => normal(x) === normal(escrito));
+  const sinAp = s => limpia(s).replace(/'/g, '');   // en el celular el apóstrofo es incómodo: «im» vale por «I'm», y la respuesta muestra la forma correcta
+  const aceptada = (escrito, it) => [it.t].concat(it.alt || []).some(x => normal(x) === normal(escrito) || (ingles && sinAp(x) === sinAp(escrito)));
   // marca letra por letra lo que sobró (en lo escrito) y lo que faltó (en la correcta): subsecuencia común más larga
   function diferencia(escrito, meta) {
     const a = [...String(escrito).trim().replace(/[’‘]/g, "'")], b = [...String(meta).replace(/[’‘]/g, "'")], n = a.length, k = b.length;
@@ -282,14 +283,14 @@
       const p = LEX[id];
       if (modo === 'ver') { di(p.t); vistos.add(id); bt.classList.add('visto'); muestra(p.t, p.es); bar.pon(vistos.size, bots.length); if (vistos.size === bots.length) ofrece(); return; }
       if (modo !== 'oir' || bloqueo) return;
-      if (id === meta.p) {
+      if (id === meta.p || (b.puntos.find(x => x.p === meta.p).vale || []).includes(id)) {
         bloqueo = true; bt.classList.add('bien'); sonido('ok'); vibra(15); muestra(meta.t, meta.es || p.es);
         const x = cola.shift();
         if (fallo) { cola.splice(Math.min(2, cola.length), 0, x); total++; } else limpias++;   // la fallada vuelve pronto
         espera(() => { bt.classList.remove('bien'); if (modo !== 'oir') return; if (cola.length) pide(); else fin(); }, 1300);
       } else {
         fallo = true; bt.classList.add('mal'); sonido('mal'); espera(() => bt.classList.remove('mal'), 600);
-        info.innerHTML = `<span>Ese es <b>${escapa(p.t)}</b> (${escapa(p.es)}). Escucha otra vez.</span>`;
+        info.innerHTML = `<span>Tocaste <b>${escapa(p.t)}</b> (${escapa(p.es)}). Escucha otra vez.</span>`;
         const esta = meta; espera(() => { if (modo === 'oir' && !bloqueo && meta === esta) di(meta.t); }, 900);
       }
     };
@@ -397,7 +398,7 @@
 
   /* ——— dictado con marca letra por letra ——— */
   BLOQUES_EXTRA.dictado = b => {
-    const w = el('div', { class: 'widget id-dictado' }, ...cabWidget('documento', 'Dictado', b.titulo, b.instr || 'Escribe lo que oyes. Mayúsculas y puntos no cuentan.')), zona = el('div'), bar = barraR();
+    const w = el('div', { class: 'widget id-dictado' }, ...cabWidget('documento', 'Dictado', b.titulo, b.instr || 'Escribe lo que oyes. Mayúsculas, puntos y apóstrofos no cuentan.')), zona = el('div'), bar = barraR();
     let k = 0, bien = 0;
     const ronda = () => {
       const it = b.items[k], res = el('div', { 'aria-live': 'polite' });
