@@ -1,12 +1,10 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>Pasaporte · Idiomas</title><meta name="description" content="Aprende un idioma desde cero, un rato cada día.">
-<meta name="theme-color" content="#040605"><link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="iconos/icono.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="iconos/icono-192.png">
-<link rel="stylesheet" href="app.css"></head>
-<body><main id="vista"></main>
-<nav><a href="#/" data-ir=""><span>🗺️</span>Ruta</a><a href="#/" data-ir="repaso"><span>🔁</span>Repaso<i id="globo" hidden></i></a><a href="#/" data-ir="ajustes"><span>⚙️</span>Ajustes</a></nav>
-<div id="aviso" role="status" hidden></div>
-<script src="fsrs.js"></script><script src="cursos.js"></script><script src="app.js"></script></body></html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pasaporte · Idiomas se mudó</title><link rel="canonical" href="https://kikepysql.github.io/pasaporte-idiomas/">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#050a14;color:#f1ebde;font:18px/1.5 system-ui,Roboto,sans-serif;text-align:center}main{max-width:420px;padding:24px}a{display:inline-block;margin-top:10px;padding:14px 24px;border-radius:16px;background:#eebb5e;color:#1f1401;font-weight:700;text-decoration:none}p{color:#a7b2c2}</style></head>
+<body><main><h1>Cambiamos de puerta</h1><p>La app ahora es Pasaporte · Idiomas y tiene enlace nuevo. Ábrelo, instálala otra vez y borra este ícono viejo. Tu avance sigue en este navegador.</p><a href="https://kikepysql.github.io/pasaporte-idiomas/">Abrir Pasaporte · Idiomas</a></main>
+<script>
+// quien la tenía instalada ve el aviso; en el navegador pasa derecho al enlace nuevo
+if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then(function (r) { r.forEach(function (x) { if (x.scope.indexOf('/bonsai-idiomas/') > 0) x.unregister(); }); });
+if (!matchMedia('(display-mode: standalone)').matches) location.replace('https://kikepysql.github.io/pasaporte-idiomas/' + location.hash);
+</script></body></html>
