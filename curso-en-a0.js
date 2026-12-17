@@ -26,8 +26,8 @@ GUIA.modulos.push({
   conocidas: ['a', 'with', 'and', 'yes', 'no'],   // se presentan en el paso 3
   bloques: [
     '<h2>Mira el mostrador</h2>',
-    { tipo: 'escena', titulo: '¿Qué hay para pedir?', img: 'cafe', alt: 'Repisas de madera oscura con bebidas, comida y un bonsái, entre faroles y plantas',
-      puntos: [{ p: 'coffee', x: 21.8, y: 43.5, r: 19 }, { p: 'tea', x: 43, y: 44, r: 19 }, { p: 'water', x: 61, y: 42.5, r: 17 }, { p: 'milk', x: 78.2, y: 41, r: 19 }, { p: 'cookie', x: 39.4, y: 76.7, r: 19 }],
+    { tipo: 'escena', titulo: '¿Qué hay para pedir?', img: 'cafe', alt: 'Repisas de madera con bebidas, comida y un taxi de juguete, sobre ladrillo',
+      puntos: [{ p: 'coffee', x: 19, y: 36.5, r: 22 }, { p: 'tea', x: 42, y: 37.5, r: 21 }, { p: 'water', x: 63.3, y: 35.5, r: 18.5 }, { p: 'milk', x: 82.8, y: 33, r: 21 }, { p: 'cookie', x: 36.7, y: 76.7, r: 21 }],
       pedidos: [
         { t: 'I’d like a coffee, please.', es: 'Quisiera un café, por favor.', p: 'coffee' }, { t: 'I’d like a tea, please.', es: 'Quisiera un té, por favor.', p: 'tea' },
         { t: 'I’d like a water, please.', es: 'Quisiera un agua, por favor.', p: 'water' }, { t: 'I’d like a cookie, please.', es: 'Quisiera una galleta, por favor.', p: 'cookie' },
@@ -77,7 +77,7 @@ GUIA.modulos.push({
       { t: 'I’d like a coffee, please.', es: 'Quisiera un café, por favor.' }] },
 
     '<h2>La misión</h2>',
-    { tipo: 'mision', titulo: 'En el café de Emma', img: 'barista', alt: 'Emma, la barista, detrás de la barra de noche; por la ventana se ve un jardín con luna y bonsái', personaje: { n: 'Emma', e: '🍵', voz: 0 }, vozYo: 1,
+    { tipo: 'mision', titulo: 'En el café de Emma', img: 'barista', alt: 'Emma, la barista, en su café de Nueva York; por la ventana se ve la calle con lluvia y un taxi', personaje: { n: 'Emma', e: '☕', voz: 0 }, vozYo: 1,
       meta: 'Pide algo, paga y despídete con amabilidad. Hay <b>tres finales</b>.', inicio: 'hola',
       nodos: {
         hola: { t: 'Hi! What can I get you?', es: '¡Hola! ¿Qué te sirvo?', ops: [
